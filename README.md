@@ -18,18 +18,18 @@ Custom WordPress theme for **litterpickupserviceatsuperninetyfour.com**, matchin
 
 ## GitHub deploy
 
-On every push to `main`, `.github/workflows/deploy.yml` FTPs the theme to your host.
+On every push to `main`, `.github/workflows/deploy.yml` syncs the theme over SSH/rsync (DreamHost VPS has SSH on 22; FTP is not exposed).
 
 Add these repository secrets:
 
 | Secret | Example |
 |--------|---------|
-| `FTP_SERVER` | `ftp.yourhost.com` |
-| `FTP_USERNAME` | FTP user |
-| `FTP_PASSWORD` | FTP password |
-| `FTP_SERVER_DIR` | `/wp-content/themes/litter-pickup-service/` (optional override) |
+| `SSH_HOST` | `vps72256.dreamhostps.com` |
+| `SSH_USERNAME` | VPS SSH user |
+| `SSH_PRIVATE_KEY` | Deploy key private key (ed25519/RSA) |
+| `SSH_TARGET` | `/home/USER/litterpickupserviceatsuperninetyfour.com/wp-content/themes/litter-pickup-service/` |
 
-Optional: set `FTP_PROTOCOL` to `ftps` and `FTP_PORT` if your host requires it — update `deploy.yml` accordingly.
+Install the matching public key in `~/.ssh/authorized_keys` on the VPS.
 
 ## Local structure
 
