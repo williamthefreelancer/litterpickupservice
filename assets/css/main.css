@@ -309,19 +309,71 @@ a {
 	transform: translateY(-0.0625rem);
 }
 
-/* Quote form */
+/* Quote popup */
 
-.lps-quote__form-section {
-	justify-items: center;
-	display: grid;
+.lps-quote__dialog {
+	border: 0;
+	padding: 0;
+	max-width: calc(100vw - 1.5rem);
+	max-height: calc(100vh - 1.5rem);
+	background: transparent;
+	color: inherit;
 }
 
-.lps-quote__form {
+.lps-quote__dialog::backdrop {
+	background: rgba(12, 8, 8, 0.72);
+	backdrop-filter: blur(0.2rem);
+}
+
+.lps-quote__dialog-panel {
+	position: relative;
 	background: var(--lps-surface);
 	border: 0.0625rem solid rgba(255, 255, 255, 0.1);
 	border-radius: var(--lps-radius);
-	width: min(100%, 27rem);
+	width: min(100vw - 1.5rem, 27rem);
+	max-height: calc(100vh - 1.5rem);
+	overflow: auto;
 	padding: clamp(1.5rem, 4vw, 2rem);
+	text-align: center;
+}
+
+.lps-quote__dialog-panel .lps-quote__heading {
+	margin-bottom: 1rem;
+	padding-inline: 1.75rem;
+}
+
+.lps-quote__dialog-close {
+	appearance: none;
+	position: absolute;
+	top: 0.65rem;
+	right: 0.65rem;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: rgba(255, 255, 255, 0.8);
+	cursor: pointer;
+	font-size: 1.6rem;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.lps-quote__dialog-close:hover,
+.lps-quote__dialog-close:focus-visible {
+	color: #fff;
+	background: rgba(255, 255, 255, 0.08);
+	outline: none;
+}
+
+.lps-quote__form {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	width: 100%;
+	padding: 0;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 1rem;
@@ -372,12 +424,13 @@ a {
 }
 
 .lps-quote__notice {
-	max-width: 27rem;
-	margin: 0 auto 1rem;
+	max-width: none;
+	margin: 0 0 1rem;
 	padding: 0.85rem 1rem;
 	border-radius: 0.5rem;
 	font-size: 0.92rem;
 	font-weight: 500;
+	text-align: left;
 }
 
 .lps-quote__notice--success {

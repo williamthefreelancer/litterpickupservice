@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('LPS_THEME_VERSION', '1.0.0');
+define('LPS_THEME_VERSION', '1.0.1');
 define('LPS_THEME_DIR', get_template_directory());
 define('LPS_THEME_URI', get_template_directory_uri());
 
@@ -160,7 +160,7 @@ function lps_handle_quote_request(): void {
 
 	wp_mail($to, $subject, $body, $headers);
 
-	wp_safe_redirect(add_query_arg('quote', 'sent', home_url('/#quote')));
+	wp_safe_redirect(add_query_arg('quote', 'sent', home_url('/')));
 	exit;
 }
 add_action('admin_post_nopriv_lps_quote', 'lps_handle_quote_request');
