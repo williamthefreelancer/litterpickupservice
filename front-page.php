@@ -11,8 +11,6 @@ if (!defined('ABSPATH')) {
 
 get_header();
 
-$quote_status = isset($_GET['quote']) ? sanitize_key(wp_unslash($_GET['quote'])) : '';
-
 $can_do = array(
 	'Mapped walk routes for parks, lots, and tenant frontage',
 	'Bagged debris removed before peak guest hours',
@@ -84,60 +82,7 @@ $cannot_do = array(
 			<p class="lps-quote__card-desc">
 				<?php esc_html_e('Exterior litter pickup on a fixed overnight route for business-park grounds and bar-tenant frontage — bagged, logged, and cleared to a photographed standard.', 'litter-pickup-service'); ?>
 			</p>
-			<a class="lps-quote__button" href="#quote">
-				<?php esc_html_e('Get Quote Now', 'litter-pickup-service'); ?>
-			</a>
 		</article>
-	</section>
-
-	<section id="quote" class="lps-quote__form-section lps-container lps-quote__motion" style="--lps-delay: 320ms;" aria-labelledby="lps-quote-heading">
-		<h2 id="lps-quote-heading" class="lps-quote__heading">
-			<?php esc_html_e('Request a Quote', 'litter-pickup-service'); ?>
-		</h2>
-
-		<?php if ($quote_status === 'sent') : ?>
-			<p class="lps-quote__notice lps-quote__notice--success" role="status">
-				<?php esc_html_e('Thanks — your quote request was sent. We will follow up shortly.', 'litter-pickup-service'); ?>
-			</p>
-		<?php elseif ($quote_status === 'invalid' || $quote_status === 'error') : ?>
-			<p class="lps-quote__notice lps-quote__notice--error" role="alert">
-				<?php esc_html_e('Please check your name and email, then try again.', 'litter-pickup-service'); ?>
-			</p>
-		<?php endif; ?>
-
-		<form class="lps-quote__form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-			<input type="hidden" name="action" value="lps_quote">
-			<?php wp_nonce_field('lps_quote_submit', 'lps_quote_nonce'); ?>
-
-			<label class="lps-quote__field">
-				<span><?php esc_html_e('Name', 'litter-pickup-service'); ?></span>
-				<input type="text" name="lps_name" required autocomplete="name">
-			</label>
-
-			<label class="lps-quote__field">
-				<span><?php esc_html_e('Email', 'litter-pickup-service'); ?></span>
-				<input type="email" name="lps_email" required autocomplete="email">
-			</label>
-
-			<label class="lps-quote__field">
-				<span><?php esc_html_e('Phone', 'litter-pickup-service'); ?></span>
-				<input type="tel" name="lps_phone" autocomplete="tel">
-			</label>
-
-			<label class="lps-quote__field">
-				<span><?php esc_html_e('Property / site address', 'litter-pickup-service'); ?></span>
-				<input type="text" name="lps_site" autocomplete="street-address">
-			</label>
-
-			<label class="lps-quote__field lps-quote__field--full">
-				<span><?php esc_html_e('Notes', 'litter-pickup-service'); ?></span>
-				<textarea name="lps_message" rows="4" placeholder="<?php esc_attr_e('Route windows, gate codes, multi-site needs…', 'litter-pickup-service'); ?>"></textarea>
-			</label>
-
-			<button class="lps-quote__button" type="submit">
-				<?php esc_html_e('Get Quote Now', 'litter-pickup-service'); ?>
-			</button>
-		</form>
 	</section>
 </main>
 
